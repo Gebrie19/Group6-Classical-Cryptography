@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Group 6 | Classical Cryptography</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+</head>
+<body>
+<main class="shell">
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-icon">G6</span><span><b>CryptoLab</b><small>Classical Cryptography Suite</small></span></a>
+    <span class="course-tag">COMPUTER SECURITY · GROUP 6</span>
+  </header>
+
+  <section class="hero">
+    <p class="eyebrow">LEARN · ENCRYPT · DECRYPT</p>
+    <h1>Explore classical <span>cryptography.</span></h1>
+    <p>An interactive learning tool for the five classical ciphers assigned to Computer Security Group 6.</p>
+  </section>
+
+  <section class="layout">
+    <aside class="sidebar">
+      <p class="eyebrow">YOUR TOOLKIT</p><h2>Five ciphers</h2>
+      <nav class="cipher-list" aria-label="Cipher techniques">
+        {% for name in descriptions %}
+        <button type="button" class="cipher-choice {% if selected_cipher == name %}active{% endif %}" data-cipher="{{ name }}">
+          <span class="number">{{ loop.index }}</span><span>{{ name.split('. ', 1)[1] }}</span><b>›</b>
+        </button>
+        {% endfor %}
+      </nav>
+      <p class="note">These classical ciphers are educational demonstrations, not modern data protection.</p>
+    </aside>
+
+    <section class="workspace">
+      <div class="title-row"><div><p class="eyebrow">CIPHER WORKSPACE</p><h2 id="cipherTitle">{{ selected_cipher.split('. ', 1)[1] }}</h2></div><span class="ready">● Ready</span></div>
+      <div class="criteria"><b>How this cipher works</b><p id="description">{{ descriptions[selected_cipher] }}</p></div>
+
+      <form method="POST" id="cipherForm">
+        <input type="hidden" name="cipher" id="cipherInput" value="{{ selected_cipher }}">
+        <label class="field-label">Operation mode</label>
+        <div class="mode-row">
+          <label><input type="radio" name="mode" value="Encrypt" {% if mode == 'Encrypt' %}checked{% endif %}> Encrypt</label>
+          <label><input type="radio" name="mode" value="Decrypt" {% if mode == 'Decrypt' %}checked{% endif %}> Decrypt</label>
+        </div>
+
+        <div class="label-row"><label class="field-label" id="keyLabel" for="keyInput">Key phrase</label><small id="keyHint">Required</small></div>
+        <input id="keyInput" name="key" value="{{ key }}" placeholder="Enter your key..." required>
+
+        <div class="label-row"><label class="field-label" for="messageInput">Message</label><button type="button" class="link-button" id="sampleButton">Load sample</button></div>
+        <textarea id="messageInput" name="text" rows="5" placeholder="Enter plaintext or ciphertext..." required>{{ text }}</textarea>
+        <div class="under-input"><span>Spaces and punctuation are handled according to each cipher.</span><span id="charCount">0 characters</span></div>
+
+        <div class="actions"><button class="primary" type="submit">Run cipher <span>→</span></button><button class="secondary" type="button" id="clearButton">Clear fields</button></div>
+      </form>
+
+      {% if error %}
+      <section class="error" role="alert"><b>Operation could not be completed</b><p>{{ error }}</p></section>
+      {% endif %}
+
+      {% if result is not none %}
+      <section class="result" aria-live="polite">
+        <div class="result-head"><div><p class="eyebrow">YOUR OUTPUT</p><h3>Operation complete</h3></div><button type="button" class="copy" id="copyButton">Copy result</button></div>
+        <textarea id="outputField" rows="4" readonly>{{ result }}</textarea>
+        <small>Note: Playfair and Columnar decryption may retain filler X characters.</small>
+      </section>
+      {% endif %}
+
+      <section class="visual-panel">
+        <div class="result-head"><div><p class="eyebrow">LEARNING VIEW</p><h3>Algorithm visualizer</h3></div><span class="preview-tag">Preview</span></div>
+        <p id="visualIntro">Enter a key and message to see a simplified representation.</p>
+        <div id="visualization" class="visualization"><div class="placeholder">Your cipher visualization will appear here.</div></div>
+      </section>
+    </section>
+  </section>
+  <footer>Computer Security Assignment · Group 6 <span>Classical Cryptography Learning Project</span></footer>
+</main>
+</body>
+</html>
